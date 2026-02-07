@@ -1,22 +1,32 @@
-import { Body, Controller, Get, Param, Post } from "@nestjs/common";
+import {Body, Controller, Get, Param, ParseIntPipe, Post, ValidationPipe} from "@nestjs/common";
 import { userService } from "./user.service";
-@Get()
-getAllUsers() {
-  return this.userService.getAllUsers();
-}
+import {CreateUserDto, LoginDto} from "./user.dto";
+import {EmailPipe} from "./email.pipe";
+
 @Controller("users")
 export class UserController {
   constructor(private userService: userService) {}
-
-
+  @Get("getAllUsers")
+  getAllUsers() {
+    return this.userService.getAllUsers();
+  }
 
   @Get("/:id")
-  getOneUser(@Param("id") id: number) {
+  getOneUser(@Param("id" , ParseIntPipe) id: number) {
     return this.userService.getOneUser(id);
   }
 
   @Post()
-  createNewUser(@Body() userData: string) {
-    return this.userService.createNewUser(userData);
+  createNewUser(@Body() userDto: CreateUserDto) {
+    return this.userService.createNewUser(userDto);
   }
+
+  @Post("login")
+  email(@Body() LoginDto: LoginDto) {
+    return LoginDto.email
+  }
+  /*@Post("register")
+  register(@Body("email" , EmailPipe) email:string) {
+    return email
+  }*/
 }
