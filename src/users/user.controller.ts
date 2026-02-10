@@ -1,11 +1,13 @@
-import {Body, Controller, Get, Param, ParseIntPipe, Post, ValidationPipe} from "@nestjs/common";
+import {Body, Controller, Get, Param, ParseIntPipe, Post, UseInterceptors, ValidationPipe} from "@nestjs/common";
 import { userService } from "./user.service";
 import {CreateUserDto, LoginDto} from "./user.dto";
 import {EmailPipe} from "./email.pipe";
+import {UserInterceptor} from "./interceptor/logging.interceptor";
 
 @Controller("users")
 export class UserController {
   constructor(private userService: userService) {}
+  @UseInterceptors(UserInterceptor)
   @Get("getAllUsers")
   getAllUsers() {
     return this.userService.getAllUsers();
